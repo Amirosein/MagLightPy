@@ -18,3 +18,7 @@ __pycache__/
 *.fits
 *.hdf5
 *.h5
+
+# Python packaging
+dist/
+*.egg-info/
