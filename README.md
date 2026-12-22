@@ -1,17 +1,32 @@
 # MagLightPy
 
-**MagLightPy** is a Python command-line tool for constructing cosmological light-cones from Magneticum simulations. It generates light-cone catalogs of halos, galaxies, black holes, and stars, and supports optional statistical analysis and the preparation of X-ray and projected map products using external tools.
+**MagLightPy** is a Python command-line tool for constructing cosmological light-cones from cosmological simulations. It is based on an original IDL implementation developed by Prof. Klaus Dolag at the University Observatory Munich (USM). The current Python implementation generates light-cone catalogs of clusters, galaxies, black holes, and stars, and supports optional statistical analysis and the preparation for the projected map products using [SMAC](https://gitlab.lrz.de/AstroCodes/smac)/PHOX.
 
-## Features
+For questions or further information: Amirhossein Masoudnezhad [amirhos.masoudnezhad@studio.unibo.it](mailto:amirhos.masoudnezhad@studio.unibo.it) ([personal page](https://amirosein.github.io/))
+
+### Table of Contents
+
+- [Project Features](#project-features)
+- [Requirements and Dependencies](#requirements-and-dependencies)
+- [Installation Guide](#installation-guide)
+- [Configuration and Parameters](#configuration-and-parameters)
+  - [Main parameters to configure](#main-parameters-to-configure)
+  - [Map configuration](#map-configuration)
+- [Running MagLightPy](#running-maglightpy)
+- [Output Products and Examples](#output-products-and-examples)
+  - [Sample outputs](#sample-outputs)
+- [License](#license)
+
+## Project Features
 
 - Construction of cosmological light-cones from Magneticum/Gadget simulation data.
-- Generation of halo, galaxy, black-hole, and stellar catalogs.
+- Generation of cluster, galaxy, black-hole, and stellar catalogs.
 - Configurable light-cone geometry, redshift range, and opening angle.
 - Optional two-point correlation function (2PCF) calculations.
 - Preparation of PHOX and SMAC parameter files and job scripts.
 - Generation and visualization of light-cone geometry and catalog distributions.
 
-## Requirements
+## Requirements and Dependencies
 
 - Python ≥ 3.11
 - NumPy
@@ -23,7 +38,7 @@
 
 PHOX, SMAC, and Slurm are external tools and are only required for the corresponding optional processing workflows.
 
-## Installation
+## Installation Guide
 
 Clone the repository:
 
@@ -44,7 +59,7 @@ After installation, the command-line application is available as:
 maglightpy
 ```
 
-## Configuration
+## Configuration and Parameters
 
 MagLightPy is configured through a TOML file. Users must provide their own TOML configuration file. It can be stored anywhere on their system; it does not need to be inside the MagLightPy repository. An example configuration is provided in:
 
@@ -61,7 +76,7 @@ The configuration file contains seven sections:
 | `[simulation]` | Simulation properties, input data directories, snapshot list, and output location.                     |
 | `[cosmology]`  | Cosmological parameters, including the Hubble parameter and matter and dark-energy density parameters. |
 | `[lightcone]`  | Light-cone geometry, redshift range, opening angle, line-of-sight direction, and random seed.          |
-| `[catalogs]`   | Selection of object catalogs to generate and the minimum halo mass.                                    |
+| `[catalogs]`   | Selection of object catalogs to generate and the minimum cluster mass.                                 |
 | `[overwrite]`  | Options for retrieving simulation parameters automatically from group catalogs or snapshots.           |
 | `[processing]` | Optional PHOX and SMAC processing settings and executable paths.                                       |
 | `[maps]`       | Map type and its associated parameters.                                                                |
@@ -78,16 +93,18 @@ In the `[simulation]` section, specify the locations of your simulation data:
 
 In `[cosmology]`, specify the cosmological parameters of your simulation. The `w_param` parameter accepts either a constant numerical value or a path to a table describing the redshift dependence of the dark-energy equation-of-state parameter.
 
-In `[lightcone]`, set the desired redshift range, opening angle, line-of-sight axis, and random seed.
+In `[lightcone]`, specify the redshift range, opening angle, line-of-sight axis, and random seed. Set `nthreads` to control the number of threads used for parallel snapshot and group catalog reading, as well as 2PCF computations.
 
 In `[catalogs]`, enable the object components you want to process:
 
-- `clusters`: halos and clusters.
-- `galaxies`: subhalos and galaxies.
+- `clusters`: halos/clusters.
+- `galaxies`: subhalos/galaxies.
 - `bhs`: black holes.
 - `stars`: stars.
 
 Set `two_pcf = true` to enable two-point correlation function calculations.
+
+In `[overwrite]`, set `ow_from = "SN"` to retrieve simulation parameters from snapshots or `ow_from = "GR"` to retrieve them from group catalogs.
 
 ### Safe starting configuration
 
@@ -122,7 +139,7 @@ Other example configurations are included in `parameters.toml`, such as kSZ, mas
 
 **Note:** MagLightPy prepares PHOX and SMAC parameter files and job scripts. It does not execute these external programs or submit jobs to Slurm automatically.
 
-## Usage
+## Running MagLightPy
 
 Run MagLightPy using the example configuration:
 
@@ -144,7 +161,7 @@ maglightpy --config config/parameters.toml --debug
 
 If no configuration path is provided, MagLightPy looks for `config/parameters.toml` in the project directory.
 
-## Output
+## Output Products and Examples
 
 All run products are organized under:
 
@@ -159,7 +176,25 @@ Depending on the enabled options, outputs include:
 - Catalog coordinate distributions and plots.
 - Two-point correlation function data and plots.
 - PHOX and SMAC parameter files and job scripts.
-- Available summed map products in FITS format.
+- Available summed map products in FITS and PNG formats.
+
+### Sample outputs
+
+The following figures illustrate some of the products generated by MagLightPy from Magneticum simulations.
+
+**Light-cone geometry**
+
+<img src="docs/images/LightCone.png" width="650">
+
+**Angular distribution of objects:**
+The angular distribution of objects in the constructed light-cone.
+
+<img src="docs/images/polar.png" width="650">
+
+**Thermal Sunyaev–Zel'dovich map:**
+Example of a projected tSZ map generated using SMAC, with cluster positions overlaid.
+
+<img src="docs/images/Smac_TSZ_o.png" width="650">
 
 ## License
 
