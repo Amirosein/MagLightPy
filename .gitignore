@@ -14,6 +14,7 @@ __pycache__/
 /config/multicos/
 /config/params2.toml
 /pf.md
+.DS_Store
 *.fits
 *.hdf5
 *.h5
