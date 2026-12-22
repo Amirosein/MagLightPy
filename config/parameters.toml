@@ -1,0 +1,166 @@
+[simulation]
+box = "Box1a"
+box_size_mpc_h = 352.0
+model = "WMAP"
+name = "Magneticum"
+res = "mr_0.153_0.0408_0.614_0.666"
+
+groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.153_0.0408_0.614_0.666"
+models_dir = "data/DE_Models"
+snaps_list = "data/snaps_lists/outputs_145_sparse.txt"
+snapshots_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.153_0.0408_0.614_0.666"
+
+output_root = "outputs" # lightcone outputs will be stored here
+
+exclude_snr = [] 
+full_snap_only = true # if true, only full snapshots will be processed
+max_hfile = -1 # max group files to read for halo catalogs; -1 for all
+nfiles = 256 
+
+[cosmology]
+h = 0.704 
+omega_lambda = 0.728 
+omega_m = 0.272 
+w_param = -1.0 # a float for constant w, or a string path to a table file 
+# w_param = "data/DE_Models/WMAP/WMAP_wphi_z.dat"
+
+[lightcone]
+LoS_axis = "z" # line of sight axis
+fixed_LC = false # fixed lightcone 
+nthreads = 8 
+opening_angle = 5.0 # degrees
+proj_LC = false 
+seed = "1111" 
+zmax = 1.9 
+zmin = 0.0 
+
+[catalogs]
+gen_cats = true # true to generate catalogs
+halo_min_m = 12.5 # log10 of minimum halo mass in Msun
+two_pcf = false 
+
+bhs = false
+clusters = true
+galaxies = true
+stars = false
+
+[overwrite]
+overwrite = true # overwrite existing configs 
+ow_from = "SN" # overwrite from GRoups or SNapshots
+
+ow_box_size_mpc_h = true
+ow_h = true
+ow_nfiles = true
+ow_omega_lambda = true
+ow_omega_m = true
+ow_snaps_list = true
+ow_zmax = true
+ow_zmin = true
+
+[processing]
+npix = 4096
+run_phox = false
+run_smac = true
+sum_maps = true
+
+phox_agn = false 
+phox_exe = "/project/hydrosims/Projekte/Progs/Phox/unit_2/proj" # path to executable
+phox_pdir = "data/par_files/phox" # directory containing parameter files
+phox_xrb = false 
+
+smac_exe_mpi = "/project/hydrosims/Projekte/Progs/smac/Smac_6.1_MPI" # path to mpi executable
+smac_exe_ser = "/project/hydrosims/Projekte/Progs/smac/Smac_6.1" # path to serial executable
+smac_mpi = false 
+smac_pdir = "data/par_files/smac" # directory containing parameter files
+smac_single = false 
+
+slurm_script_mpi = "data/slurm_scripts/mpi.slurm"
+slurm_script_par = "data/slurm_scripts/parallel.slurm"
+slurm_script_ser = "data/slurm_scripts/serial.slurm"
+
+[maps]
+## Uncomment only ONE of the following [maps] sections
+## to generate the corresponding SMAC parameter files.
+[maps.tsz] # Thermal SZ map
+map_id = 0
+mdist = 1
+msub = 1
+mtype = 7
+## --------------------------------------
+# [maps.ksz] # Kinetic SZ map
+# map_id = 1
+# mdist = 1
+# msub = 1
+# mtype = 8
+## --------------------------------------
+# [maps.mass] # 2D Mass map
+# map_id = 2
+# mdist = 3
+# msub = 1
+# mtype = 101
+## --------------------------------------
+# [maps.ne] # 2D electron density map
+# map_id = 3
+# mdist = 1
+# msub = 1
+# mtype = 1
+## --------------------------------------
+# [maps.rs] # RS map
+# map_id = 4
+# mdist = 1
+# msub = 0
+# mtype = 16
+## --------------------------------------
+# [maps.ne_t2] # ne T^2 map
+# map_id = 5
+# mdist = 1
+# msub = 3
+# mtype = 7
+
+###############################################################################
+###############################################################################
+# Box1a different Cosmologies directories, to be used in [simulation] section
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.272_0.0456_0.809_0.704_w1"
+# res = "mr_0.272_0.0456_0.809_0.704_w1"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.272_0.0456_0.809_0.704_w2"
+# res = "mr_0.272_0.0456_0.809_0.704_w2"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.272_0.0456_0.809_0.704_a1"
+# res = "mr_0.272_0.0456_0.809_0.704_a1"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.272_0.0456_0.809_0.704_a2"
+# res = "mr_0.272_0.0456_0.809_0.704_a2"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.153_0.0408_0.614_0.666"
+# res = "mr_0.153_0.0408_0.614_0.666"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.153_0.0408_0.614_0.666_norad"
+# res = "mr_0.153_0.0408_0.614_0.666_norad"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.189_0.0455_0.697_0.703"
+# res = "mr_0.189_0.0455_0.697_0.703"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.200_0.0415_0.850_0.730"
+# res = "mr_0.200_0.0415_0.850_0.730"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.204_0.0437_0.739_0.689"
+# res = "mr_0.204_0.0437_0.739_0.689"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.222_0.0421_0.793_0.676"
+# res = "mr_0.222_0.0421_0.793_0.676"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.232_0.0413_0.687_0.670"
+# res = "mr_0.232_0.0413_0.687_0.670"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.268_0.0449_0.721_0.699"
+# res = "mr_0.268_0.0449_0.721_0.699"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.301_0.0460_0.824_0.707"
+# res = "mr_0.301_0.0460_0.824_0.707"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.304_0.0504_0.886_0.740"
+# res = "mr_0.304_0.0504_0.886_0.740"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.342_0.0462_0.834_0.708"
+# res = "mr_0.342_0.0462_0.834_0.708"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.363_0.0490_0.884_0.729"
+# res = "mr_0.363_0.0490_0.884_0.729"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.400_0.0485_0.650_0.675"
+# res = "mr_0.400_0.0485_0.650_0.675"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.406_0.0466_0.867_0.712"
+# res = "mr_0.406_0.0466_0.867_0.712"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.428_0.0492_0.830_0.732"
+# res = "mr_0.428_0.0492_0.830_0.732"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_0.428_0.0492_0.830_0.732_norad"
+# res = "mr_0.428_0.0492_0.830_0.732_norad"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_bao"
+# res = "mr_bao"
+# groups_directories = "/project/hydrosims/Magneticum/Box1a/mr_dm"
+# res = "mr_dm"

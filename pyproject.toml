@@ -1,0 +1,21 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = ["setuptools>=68"]
+
+[project]
+dependencies = [
+  "numpy",
+  "scipy",
+  "astropy",
+  "matplotlib",
+  "g3read",
+  "treecorr",
+]
+description = "Magneticum light-cone construction and post-processing"
+name = "maglightpy"
+requires-python = ">=3.11"
+version = "0.1.0"
+
+[tool.setuptools.packages.find]
+include = ["lightcone*"]
+where = ["."]

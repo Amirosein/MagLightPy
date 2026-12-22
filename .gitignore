@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+.vscode/
+
+# Generated data and outputs
+/outputs/
+/IDL/
+/tests/
+/mytests.py
+/config/multicos/
+/config/params2.toml
+*.fits
+*.hdf5
+*.h5
