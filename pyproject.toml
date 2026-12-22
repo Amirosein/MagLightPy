@@ -3,6 +3,18 @@ build-backend = "setuptools.build_meta"
 requires = ["setuptools>=68"]
 
 [project]
+authors = [
+  {name = "Amirhossein Masoudnezhad", email = "ahmasoudnezhad@gmail.com"},
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Astronomy",
+]
 dependencies = [
   "numpy",
   "scipy",
@@ -15,6 +27,12 @@ description = "Magneticum light-cone construction and post-processing"
 name = "maglightpy"
 requires-python = ">=3.11"
 version = "0.1.0"
+
+[project.scripts]
+maglightpy = "main:cli"
+
+[tool.setuptools]
+py-modules = ["main"]
 
 [tool.setuptools.packages.find]
 include = ["lightcone*"]

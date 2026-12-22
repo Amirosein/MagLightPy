@@ -271,23 +271,24 @@ def main(config_path: str | Path | None = None, debug: bool = False):
     #########################################################################
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
+def cli():
+    parser = argparse.ArgumentParser(
+        description="MagLightPy: Magneticum Light-Cone Pipeline"
+    )
     parser.add_argument(
         "--config",
         type=Path,
         default=None,
-        help=(
-            "Path to the TOML configuration file. Can be an absolute path or a relative path "
-            "resolved from the current working directory. If omitted, uses the default "
-            "configuration file (config/parameters.toml) in the project directory."
-        ),
+        help="Path to the TOML configuration file.",
     )
     parser.add_argument(
         "--debug",
         action="store_true",
         help="Enable debug mode with additional diagnostic output.",
     )
-
     args = parser.parse_args()
     main(args.config, debug=args.debug)
+
+
+if __name__ == "__main__":
+    cli()
