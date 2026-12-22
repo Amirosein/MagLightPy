@@ -1,4 +1,3 @@
-from pathlib import Path
 import lightcone.configuration as confg
 import lightcone.geometry as geom
 import lightcone.utils as utl

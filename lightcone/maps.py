@@ -6,7 +6,6 @@ from lightcone.snapshots import write_flist
 import matplotlib.pyplot as plt
 import lightcone.geometry as geom
 import lightcone.utils as utl
-from lightcone.components import _COMP_COLORS
 from astropy.io import fits
 from pathlib import Path
 import numpy as np

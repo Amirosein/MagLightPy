@@ -13,6 +13,7 @@ __pycache__/
 /mytests.py
 /config/multicos/
 /config/params2.toml
+/pf.md
 *.fits
 *.hdf5
 *.h5
