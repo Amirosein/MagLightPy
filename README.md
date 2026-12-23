@@ -11,10 +11,10 @@ For questions or further information: Amirhossein Masoudnezhad [amirhos.masoudne
 - [Project Features](#project-features)
 - [Requirements and Dependencies](#requirements-and-dependencies)
 - [Installation Guide](#installation-guide)
+- [Running MagLightPy](#running-maglightpy)
 - [Configuration and Parameters](#configuration-and-parameters)
   - [Main parameters to configure](#main-parameters-to-configure)
   - [Map configuration](#map-configuration)
-- [Running MagLightPy](#running-maglightpy)
 - [Output Products and Examples](#output-products-and-examples)
   - [Sample outputs](#sample-outputs)
 - [License](#license)
@@ -42,6 +42,18 @@ PHOX, SMAC, and Slurm are external tools and are only required for the correspon
 
 ## Installation Guide
 
+### Option 1: Install from PyPI (Recommended)
+
+Install MagLightPy directly from PyPI:
+
+```bash
+pip install maglightpy
+```
+
+This installs MagLightPy and its required Python dependencies.
+
+### Option 2: Install from GitHub
+
 Clone the repository:
 
 ```bash
@@ -55,11 +67,27 @@ Install MagLightPy and its Python dependencies:
 pip install .
 ```
 
+## Running MagLightPy
+
 After installation, the command-line application is available as:
 
 ```bash
 maglightpy
 ```
+
+To run MagLightPy with your configuration file:
+
+```bash
+maglightpy --config /path/to/your/parameters.toml
+```
+
+Use `--debug` to enable additional diagnostic output:
+
+```bash
+maglightpy --config /path/to/your/parameters.toml --debug
+```
+
+If no configuration path is provided, MagLightPy looks for `config/parameters.toml` in the project directory.
 
 ## Configuration and Parameters
 
@@ -140,28 +168,6 @@ mtype = 7
 Other example configurations are included in `parameters.toml`, such as kSZ, mass, electron density, and related maps. Only one map subsection should be active at a time.
 
 **Note:** MagLightPy prepares PHOX and SMAC parameter files and job scripts. It does not execute these external programs or submit jobs to Slurm automatically.
-
-## Running MagLightPy
-
-Run MagLightPy using the example configuration:
-
-```bash
-maglightpy --config config/parameters.toml
-```
-
-You can also provide a configuration file from another location:
-
-```bash
-maglightpy --config /path/to/your/parameters.toml
-```
-
-To enable additional diagnostic output, use:
-
-```bash
-maglightpy --config config/parameters.toml --debug
-```
-
-If no configuration path is provided, MagLightPy looks for `config/parameters.toml` in the project directory.
 
 ## Output Products and Examples
 
