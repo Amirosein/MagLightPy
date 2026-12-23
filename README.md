@@ -1,5 +1,7 @@
 # MagLightPy
 
+[![PyPI version](https://img.shields.io/pypi/v/maglightpy)](https://pypi.org/project/maglightpy/)
+
 **MagLightPy** is a Python command-line tool for constructing cosmological light-cones from cosmological simulations. It is based on an original IDL implementation developed by Prof. Klaus Dolag at the University Observatory Munich (USM). The current Python implementation generates light-cone catalogs of clusters, galaxies, black holes, and stars, and supports optional statistical analysis and the preparation for the projected map products using [SMAC](https://gitlab.lrz.de/AstroCodes/smac)/PHOX.
 
 For questions or further information: Amirhossein Masoudnezhad [amirhos.masoudnezhad@studio.unibo.it](mailto:amirhos.masoudnezhad@studio.unibo.it) ([personal page](https://amirosein.github.io/))
